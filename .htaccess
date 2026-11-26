@@ -1,0 +1,13 @@
+Options -Indexes
+<FilesMatch "\.(sql|md|txt|ini|log)$">
+    Require all denied
+</FilesMatch>
+<Files "config.php">
+    Require all denied
+</Files>
+<Files "migrate.php">
+    Require all denied
+</Files>
+<Files "seed.php">
+    Require all denied
+</Files>

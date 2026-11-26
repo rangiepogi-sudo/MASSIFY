@@ -1,0 +1,37 @@
+MASSIFY — XAMPP QUICK START
+==========================
+
+NEW INSTALL:
+1. Extract the MISA-PROOF-Web-System folder into C:\xampp\htdocs\
+2. Start Apache and MySQL in XAMPP.
+3. Open http://localhost/phpmyadmin/ and import database.sql (new database only).
+4. Check config.php database login details.
+5. Open a command prompt inside the project and run:
+   C:\xampp\php\php.exe seed.php
+6. Visit http://localhost/MISA-PROOF-Web-System/
+
+DEMO ACCOUNTS (only after running seed.php):
+ Administrator: admin@demo.test
+ Church verifier: verifier@demo.test
+ Student: student@demo.test
+ Password for each: MisaDemo2026!
+
+EXISTING DATABASE:
+Export a backup of misa_proof using phpMyAdmin first.
+Then update project files and run:
+   C:\xampp\php\php.exe migrate.php
+Do not import database.sql onto your existing database.
+
+TEST QR ENGINE:
+   C:\xampp\php\php.exe tests\qr_smoke.php
+
+Use the student's permanent MF1 Mass Card only. Save it on the student phone
+while online, then prepare the admin/verifier offline scanner while the event
+scanner is open. Special events are opened manually; Sunday Masses keep their
+scheduled scan window. Both can work offline; scan records sync when the
+staff phone is online and signed in. Attendance uses the phone's captured scan
+time, not the later sync time. Camera/offline support requires a supported
+browser and localhost or HTTPS; manual MF1 entry is also available.
+
+Read README.md for detailed installation and security guidance.
+Remove seed.php and change demo passwords before using actual student data.

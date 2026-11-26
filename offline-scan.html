@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#166534">
+  <meta name="offline-scanner-csrf" content="">
+  <title>Offline attendance scanner · Massify</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/massify-logo.svg">
+  <link rel="stylesheet" href="assets/offline-scan.css">
+  <script src="assets/vendor/html5-qrcode.min.js" defer></script>
+  <script src="assets/offline-scan.js" defer></script>
+</head>
+<body>
+  <main class="scanner-shell">
+    <header class="scanner-header">
+      <a href="index.php" class="brand"><img src="assets/massify-logo.svg" alt="" width="42" height="42"><span><strong>Massify</strong><small>Offline attendance scanner</small></span></a>
+      <span id="connection-state" class="state-pill">Checking connection…</span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">PERMANENT STUDENT MASS CARD</p>
+      <h1>Scan now.<br><em>Sync when online.</em></h1>
+      <p>Ask the student to open their saved permanent Mass Card. Match its name and school ID to their physical ID, then scan. Scans are saved on this phone with the time they were captured and uploaded only when you choose to sync while signed in.</p>
+    </section>
+    <section class="panel">
+      <label for="event-select">Prepared event</label>
+      <select id="event-select" required><option value="">Load prepared events…</option></select>
+      <div class="camera-frame">
+        <div id="offline-reader"></div>
+        <div id="camera-placeholder"><span>▦</span><p>Camera preview appears here</p></div>
+      </div>
+      <div class="button-row">
+        <button id="start-camera" class="button primary" type="button">Start camera</button>
+        <button id="stop-camera" class="button secondary" type="button" disabled>Stop camera</button>
+      </div>
+      <p id="scanner-status" class="status" role="status">Load this scanner once while online and prepare event windows from Scan & Verify.</p>
+      <form id="scan-form">
+        <label for="card-token">Or enter permanent card code</label>
+        <input id="card-token" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="MF1-…" pattern="MF1-([A-Fa-f0-9]{32}|[A-Fa-f0-9]{64})" required>
+        <label class="confirm"><input id="identity-confirmed" type="checkbox" required> I checked the student’s physical school ID and presence.</label>
+        <button class="button primary" type="submit">Save scan on this phone</button>
+      </form>
+    </section>
+    <section class="panel queue-panel">
+      <div class="queue-heading"><div><p class="eyebrow">LOCAL QUEUE</p><h2><span id="queue-count">0</span> scans saved</h2></div><button id="sync-scans" class="button primary" type="button">Sync when online</button></div>
+      <p id="sync-status" class="status">Queued records stay on this phone until accepted by the server.</p>
+      <ul id="queue-list" class="queue-list"></ul>
+    </section>
+    <footer>Scan time comes from this phone’s clock. Keep automatic date and time enabled; the server validates each saved time against the event window.</footer>
+  </main>
+    <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

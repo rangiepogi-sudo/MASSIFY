@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#166534">
+  <title>Offline Mass Card · Massify</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/massify-logo.svg">
+  <link rel="stylesheet" href="assets/offline-scan.css">
+  <style>.card-shell{max-width:560px;margin:9vh auto;padding:20px}.card-panel{text-align:center}.card-panel h1{margin:8px 0}.card-panel .qr-image{width:min(72vw,330px);height:auto;padding:16px;border:1px solid #e1e9df;border-radius:16px;background:white}.card-id{font-size:13px;font-weight:800;letter-spacing:.07em;overflow-wrap:anywhere}.back-link{display:inline-block;margin-top:12px;color:#176b3a;font-weight:700}</style>
+  <script src="assets/offline-card.js" defer></script>
+</head>
+<body>
+  <main class="card-shell">
+    <header class="scanner-header"><a class="brand" href="index.php"><img src="assets/massify-logo.svg" width="42" height="42" alt=""><span><strong>Massify</strong><small>Permanent student Mass Card</small></span></a><span class="state-pill">Offline ready</span></header>
+    <section class="panel card-panel">
+      <p class="eyebrow">PERMANENT DIGITAL MASS CARD</p>
+      <h1 id="student-name">Loading saved card…</h1>
+      <p id="student-id" class="card-id"></p>
+      <img id="card-qr" class="qr-image" alt="Permanent student Mass Card QR code" hidden>
+      <p id="card-status" class="status">This card is stored only on this phone.</p>
+      <a class="back-link" href="index.php?page=card">Back to Massify</a>
+    </section>
+    <footer>Keep this permanent QR private. It does not expire, but an administrator can revoke or replace it. Offline scans are validated when they sync.</footer>
+  </main>
+  <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
